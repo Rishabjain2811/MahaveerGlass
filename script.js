@@ -78,6 +78,7 @@ if (marquee) {
   let resumeTimer;
   let dragging = false;
   let startX = 0;
+  let startY = 0;
   let startScroll = 0;
 
   const pauseForManualScroll = () => {
@@ -87,16 +88,22 @@ if (marquee) {
   };
 
   marquee.addEventListener('pointerdown', (event) => {
-    dragging = true;
     startX = event.clientX;
+    startY = event.clientY;
     startScroll = marquee.scrollLeft;
+    dragging = true;
     pauseForManualScroll();
   });
 
   marquee.addEventListener('pointermove', (event) => {
     if (!dragging) return;
-    marquee.scrollLeft = startScroll - (event.clientX - startX);
-    pauseForManualScroll();
+    const deltaX = event.clientX - startX;
+    const deltaY = event.clientY - startY;
+
+    if (Math.abs(deltaX) > Math.abs(deltaY) && Math.abs(deltaX) > 6) {
+      marquee.scrollLeft = startScroll - deltaX;
+      pauseForManualScroll();
+    }
   });
 
   marquee.addEventListener('pointerup', () => { dragging = false; });

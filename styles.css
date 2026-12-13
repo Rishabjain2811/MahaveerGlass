@@ -316,9 +316,11 @@ img { display: block; width: 100%; }
   overflow-y: hidden;
   scrollbar-width: none;
   overscroll-behavior-inline: contain;
+  overscroll-behavior-y: auto;
   scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
   cursor: grab;
-  touch-action: pan-x;
+  touch-action: pan-y;
 }
 .marquee::-webkit-scrollbar { display: none; }
 .marquee:active { cursor: grabbing; }
