@@ -80,14 +80,22 @@ if (marquee) {
   let startX = 0;
   let startY = 0;
   let startScroll = 0;
+  let autoScrollPaused = false;
+  let lastFrame = performance.now();
 
   const pauseForManualScroll = () => {
     marquee.classList.add('is-manual');
+    autoScrollPaused = true;
     clearTimeout(resumeTimer);
-    resumeTimer = setTimeout(() => marquee.classList.remove('is-manual'), 1800);
+    resumeTimer = setTimeout(() => {
+      marquee.classList.remove('is-manual');
+      autoScrollPaused = false;
+      lastFrame = performance.now();
+    }, 1400);
   };
 
   marquee.addEventListener('pointerdown', (event) => {
+    if (event.pointerType === 'touch') return;
     startX = event.clientX;
     startY = event.clientY;
     startScroll = marquee.scrollLeft;
@@ -96,7 +104,7 @@ if (marquee) {
   });
 
   marquee.addEventListener('pointermove', (event) => {
-    if (!dragging) return;
+    if (!dragging || event.pointerType === 'touch') return;
     const deltaX = event.clientX - startX;
     const deltaY = event.clientY - startY;
 
@@ -109,6 +117,33 @@ if (marquee) {
   marquee.addEventListener('pointerup', () => { dragging = false; });
   marquee.addEventListener('pointercancel', () => { dragging = false; });
   marquee.addEventListener('touchstart', pauseForManualScroll, { passive: true });
-  marquee.addEventListener('scroll', pauseForManualScroll, { passive: true });
+  marquee.addEventListener('touchend', pauseForManualScroll, { passive: true });
   marquee.addEventListener('wheel', pauseForManualScroll, { passive: true });
+
+  if (window.matchMedia('(hover: hover)').matches) {
+    marquee.addEventListener('mouseenter', () => { autoScrollPaused = true; });
+    marquee.addEventListener('mouseleave', () => {
+      autoScrollPaused = false;
+      lastFrame = performance.now();
+    });
+  }
+
+  function animateMarquee(now) {
+    const elapsed = Math.min(now - lastFrame, 32);
+    lastFrame = now;
+
+    if (!autoScrollPaused) {
+      const speed = window.innerWidth <= 900 ? 0.42 : 0.58;
+      marquee.scrollLeft += speed * (elapsed / 16.67);
+
+      const midpoint = marquee.scrollWidth / 2;
+      if (midpoint > 0 && marquee.scrollLeft >= midpoint) {
+        marquee.scrollLeft -= midpoint;
+      }
+    }
+
+    requestAnimationFrame(animateMarquee);
+  }
+
+  requestAnimationFrame(animateMarquee);
 }

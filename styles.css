@@ -320,7 +320,7 @@ img { display: block; width: 100%; }
   scroll-behavior: smooth;
   -webkit-overflow-scrolling: touch;
   cursor: grab;
-  touch-action: pan-y;
+  touch-action: pan-x pan-y;
 }
 .marquee::-webkit-scrollbar { display: none; }
 .marquee:active { cursor: grabbing; }
@@ -328,10 +328,7 @@ img { display: block; width: 100%; }
   display: flex;
   gap: 24px;
   width: max-content;
-  animation: marquee 30s linear infinite;
 }
-.marquee:hover .marquee-track { animation-play-state: paused; }
-.marquee.is-manual .marquee-track { animation-play-state: paused; }
 .marquee-card {
   width: clamp(220px, 25vw, 380px);
   aspect-ratio: 5 / 7;
