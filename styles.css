@@ -738,45 +738,6 @@ a.contact-row:hover { padding: 0 16px; background: #f5f5f3; }
   letter-spacing: 0.1em;
 }
 
-.founder {
-  min-height: 520px;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  align-items: stretch;
-  border-top: 1px solid var(--line);
-  background: #f5f5f3;
-}
-.founder-copy {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding: 70px 24px 70px 8vw;
-}
-.founder-copy .section-kicker { margin: 0 0 30px; }
-.founder-copy h2 {
-  margin: 0;
-  font-size: clamp(72px, 8vw, 120px);
-  line-height: 0.82;
-  letter-spacing: -0.075em;
-}
-.founder-copy p {
-  margin: 28px 0 0;
-  font: 400 11px monospace;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-}
-.founder-image {
-  min-height: 520px;
-  overflow: hidden;
-  background: #e9e9e6;
-}
-.founder-image img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 18%;
-  transition: filter 700ms var(--ease);
-}
 
 @media (max-width: 900px) {
   .cursor { display: none; }
@@ -822,11 +783,6 @@ a.contact-row:hover { padding: 0 16px; background: #f5f5f3; }
   .contact-row { grid-template-columns: 72px minmax(0, 1fr) 24px; min-height: 82px; }
   .contact-row strong { font-size: clamp(14px, 4vw, 18px); overflow-wrap: anywhere; }
   .contact-row > span:first-child { font-size: 8px; }
-  .founder { min-height: 410px; grid-template-columns: 1fr 1fr; }
-  .founder-copy { padding: 42px 16px; }
-  .founder-copy h2 { font-size: clamp(48px, 13vw, 72px); }
-  .founder-copy p { margin-top: 18px; font-size: 9px; }
-  .founder-image { min-height: 410px; }
   .projects-hero { grid-template-columns: 1fr; min-height: 38vh; padding: 110px 16px 44px; }
   .projects-hero h1 { margin-top: 26px; font-size: clamp(62px, 17vw, 100px); }
   .projects-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px 12px; padding: 54px 16px 90px; }
@@ -911,11 +867,6 @@ a.contact-row:hover { padding: 0 16px; background: #f5f5f3; }
   .contact-hero h1 { font-size: 42px; }
   .contact-details { padding-bottom: 110px; }
   .contact-row { grid-template-columns: 64px minmax(0, 1fr) 20px; min-height: 76px; }
-  .founder { grid-template-columns: 1fr 1.15fr; min-height: 330px; }
-  .founder-copy { padding: 32px 12px 32px 16px; }
-  .founder-copy h2 { font-size: 42px; }
-  .founder-copy p { font-size: 8px; }
-  .founder-image { min-height: 330px; }
   .project-meta { grid-template-columns: 1fr; gap: 8px; }
   .project-meta h3 { font-size: 20px; }
   .project-meta p { font-size: 13px; }
